@@ -22,12 +22,12 @@
   <div class="k">Address</div><div class="small" id="crm-address"></div>
 </div>
 <div class="card">
-  <div class="k">Sign-in token from the app</div><div class="v no" id="crm-token">waiting</div>
-  <div class="k">User</div><div class="v" id="crm-user">-</div>
+  <div class="k">Sign-in token from the app</div><div class="v no" id="crm-token" aria-live="polite">waiting</div>
+  <div class="k">User</div><div class="v" id="crm-user" aria-live="polite">-</div>
 </div>
 <div class="card">
   <button id="crm-tap" style="font-size:18px;padding:12px 20px" onclick="tapped()">Add a note</button>
-  <div class="k">Taps the page received</div><div class="v" id="crm-taps">0</div>
+  <div class="k">Taps the page received</div><div class="v" id="crm-taps" aria-live="polite">0</div>
 </div>
 <script>
   // What the app opened the page with: the call screen's CRM button fills {number} and
