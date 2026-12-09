@@ -25,6 +25,10 @@
   <div class="k">Sign-in token from the app</div><div class="v no" id="crm-token">waiting</div>
   <div class="k">User</div><div class="v" id="crm-user">-</div>
 </div>
+<div class="card">
+  <button id="crm-tap" style="font-size:18px;padding:12px 20px" onclick="tapped()">Add a note</button>
+  <div class="k">Taps the page received</div><div class="v" id="crm-taps">0</div>
+</div>
 <script>
   // What the app opened the page with: the call screen's CRM button fills {number} and
   // {direction} of the resource's address; the payload comes through onPayloadDataReady.
@@ -32,6 +36,8 @@
   document.getElementById('crm-number').textContent = query.get('number') || '-';
   document.getElementById('crm-direction').textContent = query.get('direction') || '-';
   document.getElementById('crm-address').textContent = location.href;
+  var taps = 0;
+  function tapped() { taps += 1; document.getElementById('crm-taps').textContent = String(taps); }
   window.onPayloadDataReady = function (payload) {
     if (typeof payload === 'string') { try { payload = JSON.parse(payload); } catch (e) {} }
     var token = payload && payload.coreToken;
