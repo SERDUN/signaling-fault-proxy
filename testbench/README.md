@@ -103,6 +103,8 @@ address, and whether the app's payload brought a sign-in token - under ids a QA 
 | `crm-address` | the whole address the page was opened at |
 | `crm-token` | `waiting` until the app's payload arrives, then `received` (a `coreToken`) or `none` |
 | `crm-user` | the payload's `userId`, `-` when absent |
+| `crm-tap` | a button of the page; a tap on it reaches the page's own script |
+| `crm-taps` | how many taps of `crm-tap` the page received |
 
 ## Tenant
 
