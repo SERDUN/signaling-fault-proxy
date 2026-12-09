@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo CRM</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f4f6fa; color: #1c2430; }
+  header { background: #2a5bd7; color: #fff; padding: 16px 20px; font-size: 20px; font-weight: 600; }
+  .card { background: #fff; margin: 16px; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 4px #0002; }
+  .k { color: #6b7480; font-size: 13px; margin-top: 12px; }
+  .v { font-size: 22px; font-weight: 600; word-break: break-all; }
+  .small { font-size: 13px; word-break: break-all; }
+  .ok { color: #1a8a3a; } .no { color: #b33; }
+</style>
+</head>
+<body>
+<header id="crm-title">Demo CRM - caller record</header>
+<div class="card">
+  <div class="k">Phone number</div><div class="v" id="crm-number">-</div>
+  <div class="k">Direction</div><div class="v" id="crm-direction">-</div>
+  <div class="k">Address</div><div class="small" id="crm-address"></div>
+</div>
+<div class="card">
+  <div class="k">Sign-in token from the app</div><div class="v no" id="crm-token">waiting</div>
+  <div class="k">User</div><div class="v" id="crm-user">-</div>
+</div>
+<script>
+  // What the app opened the page with: the call screen's CRM button fills {number} and
+  // {direction} of the resource's address; the payload comes through onPayloadDataReady.
+  var query = new URLSearchParams(location.search);
+  document.getElementById('crm-number').textContent = query.get('number') || '-';
+  document.getElementById('crm-direction').textContent = query.get('direction') || '-';
+  document.getElementById('crm-address').textContent = location.href;
+  window.onPayloadDataReady = function (payload) {
+    if (typeof payload === 'string') { try { payload = JSON.parse(payload); } catch (e) {} }
+    var token = payload && payload.coreToken;
+    var shown = document.getElementById('crm-token');
+    shown.textContent = token ? 'received' : 'none';
+    shown.className = 'v ' + (token ? 'ok' : 'no');
+    document.getElementById('crm-user').textContent = (payload && payload.userId) || '-';
+  };
+</script>
+</body>
+</html>

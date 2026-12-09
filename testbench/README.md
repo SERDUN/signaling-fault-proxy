@@ -88,6 +88,22 @@ drives the app. These ids are a contract: a case relies on them, so they are not
 | `signupResult` | the reason of a refused signup, shown when the app tells the page (`onWebTritResult`) |
 | `tabLoginBtn` | the "Sign in" tab |
 
+## Identifiers of `crm_record.html`
+
+A stand-in for an operator's CRM page that the call screen's CRM button opens (mobile-app
+`callConfig.crmButton`, WT-2475). It shows what the app opened it with - the `number` and
+`direction` query parameters the button fills in from `{number}` and `{direction}` of the resource's
+address, and whether the app's payload brought a sign-in token - under ids a QA case reads:
+
+| id | element |
+|---|---|
+| `crm-title` | the page's heading: the page is on screen |
+| `crm-number` | the `number` parameter as received, `-` when absent |
+| `crm-direction` | the `direction` parameter (`inbound`, `outbound`), `-` when absent |
+| `crm-address` | the whole address the page was opened at |
+| `crm-token` | `waiting` until the app's payload arrives, then `received` (a `coreToken`) or `none` |
+| `crm-user` | the payload's `userId`, `-` when absent |
+
 ## Tenant
 
 If the embedded page puts `tenant_id` in `data`, the client posts to `/tenant/<id>/api/v1/user` and the
