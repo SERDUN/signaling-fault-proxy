@@ -106,6 +106,9 @@ address, and whether the app's payload brought a sign-in token - under ids a QA 
 | `crm-tap` | a button of the page; a tap on it reaches the page's own script |
 | `crm-taps` | how many taps of `crm-tap` the page received |
 
+`crm-token`, `crm-user` and `crm-taps` are live regions (`aria-live`): the WebView reports their
+change to the accessibility tree, so a reader that keeps the tree between reads sees the new text.
+
 ## Tenant
 
 If the embedded page puts `tenant_id` in `data`, the client posts to `/tenant/<id>/api/v1/user` and the
